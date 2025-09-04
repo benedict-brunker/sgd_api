@@ -5,13 +5,20 @@ from starlette.responses import JSONResponse
 import joblib
 import pandas as pd
 import os 
+import sys
 
 app = FastAPI() 
 
 # load your trained model from models folder and save it into a variabled called sgd_pipe 
-app_dir = os.getcwd() 
-project_dir = os.path.dirname(app_dir) 
+app_dir = os.path.dirname(os.path.abspath(__file__)) 
+project_dir = os.path.dirname(app_dir)
 models_dir = os.path.join(project_dir, "models") 
+
+# -- Debug block for path definitions  -- # 
+# print("Directory where script located: ", app_dir) 
+# print("Project (parent) directory: ", project_dir) 
+# print("Models dir: ", models_dir) 
+# sys.exit() 
 
 with open(os.path.join(models_dir, "sgd_pipe.joblib"), 'rb') as f: 
     sgd_pipe = joblib.load(f)
@@ -77,7 +84,6 @@ def predict(
         general_health, 
         checkup, 
         exercise,
-        heart_disease,
         skin_cancer,
         other_cancer, 
         depression,
@@ -98,7 +104,6 @@ def predict(
         general_health,
         checkup,
         exercise,
-        heart_disease, 
         skin_cancer,
         other_cancer, 
         depression, 
