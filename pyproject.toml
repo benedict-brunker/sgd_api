@@ -1,0 +1,19 @@
+[tool.poetry]
+name = "sgd-api"
+version = "0.1.0"
+description = "Model serving for SGD Classifier"
+authors = ["Benedict Brunker <benedictbrunker@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+scikit-learn = "1.5.1"
+pandas = "2.2.2"
+fastapi = "0.111.0"
+uvicorn = "0.30.1"
+joblib = "1.4.2"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
